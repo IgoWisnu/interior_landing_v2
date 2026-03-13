@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #FAFAFA;
+  --color-foreground: #2A2A2A;
+
+  --color-primary: #8B7355; /* Soft Brown */
+  --color-primary-foreground: #FAFAFA;
+  
+  --color-secondary: #D4C4B7; /* Light Earth */
+  --color-secondary-foreground: #3E3E3E;
+  
+  --color-accent: #A98C6D; /* Medium Warm Brown */
+  --color-accent-foreground: #FFFFFF;
+
+  --color-muted: #F0EBE6; /* Very light brown background */
+  --color-muted-foreground: #5C5C5C;
+
+  --font-heading: var(--font-heading), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-body: var(--font-body), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #FAFAFA;
+  --foreground: #2A2A2A;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1A1A1A;
+    --foreground: #E5E5E5;
+  }
+  @theme {
+    --color-background: #1A1A1A;
+    --color-foreground: #E5E5E5;
+
+    --color-primary: #C4A482;
+    --color-secondary: #3D352F;
+    --color-muted: #2A2624;
+    --color-muted-foreground: #A1A1A1;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
 }
